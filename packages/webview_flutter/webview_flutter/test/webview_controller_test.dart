@@ -199,6 +199,34 @@ void main() {
     );
   });
 
+  test('callAsyncJavaScript', () async {
+    final mockPlatformWebViewController = MockPlatformWebViewController();
+    when(
+      mockPlatformWebViewController.callAsyncJavaScript(
+        'async () => {}',
+        arguments: <String, Object?>{'answer': 42},
+      ),
+    ).thenAnswer((_) => Future<Object?>.value('result'));
+
+    final webViewController = WebViewController.fromPlatform(
+      mockPlatformWebViewController,
+    );
+
+    await expectLater(
+      webViewController.callAsyncJavaScript(
+        'async () => {}',
+        arguments: <String, Object?>{'answer': 42},
+      ),
+      completion('result'),
+    );
+    verify(
+      mockPlatformWebViewController.callAsyncJavaScript(
+        'async () => {}',
+        arguments: <String, Object?>{'answer': 42},
+      ),
+    );
+  });
+
   test('addJavaScriptChannel', () async {
     final mockPlatformWebViewController = MockPlatformWebViewController();
 

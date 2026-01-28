@@ -210,6 +210,26 @@ abstract class PlatformWebViewController extends PlatformInterface {
     );
   }
 
+  /// Runs the given JavaScript function body in the context of the current page
+  /// and returns the result asynchronously.
+  ///
+  /// The [functionBody] is the body of a JavaScript function, and [arguments]
+  /// provides values that are passed to that function as named arguments.
+  ///
+  /// On iOS and macOS this is backed by `WKWebView.callAsyncJavaScript` and
+  /// requires iOS 15.0/macOS 12.0 or later.
+  ///
+  /// The Future completes with an error if a JavaScript error occurred or if
+  /// the platform does not support this API.
+  Future<Object?> callAsyncJavaScript(
+    String functionBody, {
+    Map<String, Object?>? arguments,
+  }) {
+    throw UnimplementedError(
+      'callAsyncJavaScript is not implemented on the current platform',
+    );
+  }
+
   /// Adds a new JavaScript channel to the set of enabled channels.
   Future<void> addJavaScriptChannel(
     JavaScriptChannelParams javaScriptChannelParams,

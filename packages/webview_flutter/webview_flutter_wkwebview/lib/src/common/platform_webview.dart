@@ -117,6 +117,23 @@ class PlatformWebView {
     throw UnimplementedError('${webView.runtimeType} is not supported.');
   }
 
+  /// Calls the specified JavaScript function body and returns the result
+  /// asynchronously.
+  Future<Object?> callAsyncJavaScript(
+    String functionBody, [
+    Map<String, Object?>? arguments,
+  ]) {
+    final WKWebView webView = nativeWebView;
+    switch (webView) {
+      case UIViewWKWebView():
+        return webView.callAsyncJavaScript(functionBody, arguments);
+      case NSViewWKWebView():
+        return webView.callAsyncJavaScript(functionBody, arguments);
+    }
+
+    throw UnimplementedError('${webView.runtimeType} is not supported.');
+  }
+
   /// The custom user agent string.
   Future<String?> getCustomUserAgent() {
     final WKWebView webView = nativeWebView;

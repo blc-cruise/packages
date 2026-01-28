@@ -4920,6 +4920,12 @@ protocol PigeonApiDelegateUIViewWKWebView {
       completion: @escaping (Result<Any?, Error>) -> Void)
   #endif
   #if !os(macOS)
+    /// Calls the specified JavaScript function body and returns the result asynchronously.
+    func callAsyncJavaScript(
+      pigeonApi: PigeonApiUIViewWKWebView, pigeonInstance: WKWebView, functionBody: String,
+      arguments: [String: Any?]?, completion: @escaping (Result<Any?, Error>) -> Void)
+  #endif
+  #if !os(macOS)
     /// A Boolean value that indicates whether you can inspect the view with
     /// Safari Web Inspector.
     func setInspectable(
@@ -5396,6 +5402,32 @@ final class PigeonApiUIViewWKWebView: PigeonApiProtocolUIViewWKWebView {
       }
     #endif
     #if !os(macOS)
+      let callAsyncJavaScriptChannel = FlutterBasicMessageChannel(
+        name: "dev.flutter.pigeon.webview_flutter_wkwebview.UIViewWKWebView.callAsyncJavaScript",
+        binaryMessenger: binaryMessenger, codec: codec)
+      if let api = api {
+        callAsyncJavaScriptChannel.setMessageHandler { message, reply in
+          let args = message as! [Any?]
+          let pigeonInstanceArg = args[0] as! WKWebView
+          let functionBodyArg = args[1] as! String
+          let argumentsArg: [String: Any?]? = nilOrValue(args[2])
+          api.pigeonDelegate.callAsyncJavaScript(
+            pigeonApi: api, pigeonInstance: pigeonInstanceArg, functionBody: functionBodyArg,
+            arguments: argumentsArg
+          ) { result in
+            switch result {
+            case .success(let res):
+              reply(wrapResult(res))
+            case .failure(let error):
+              reply(wrapError(error))
+            }
+          }
+        }
+      } else {
+        callAsyncJavaScriptChannel.setMessageHandler(nil)
+      }
+    #endif
+    #if !os(macOS)
       let setInspectableChannel = FlutterBasicMessageChannel(
         name: "dev.flutter.pigeon.webview_flutter_wkwebview.UIViewWKWebView.setInspectable",
         binaryMessenger: binaryMessenger, codec: codec)
@@ -5597,6 +5629,12 @@ protocol PigeonApiDelegateNSViewWKWebView {
     func evaluateJavaScript(
       pigeonApi: PigeonApiNSViewWKWebView, pigeonInstance: WKWebView, javaScriptString: String,
       completion: @escaping (Result<Any?, Error>) -> Void)
+  #endif
+  #if !os(iOS)
+    /// Calls the specified JavaScript function body and returns the result asynchronously.
+    func callAsyncJavaScript(
+      pigeonApi: PigeonApiNSViewWKWebView, pigeonInstance: WKWebView, functionBody: String,
+      arguments: [String: Any?]?, completion: @escaping (Result<Any?, Error>) -> Void)
   #endif
   #if !os(iOS)
     /// A Boolean value that indicates whether you can inspect the view with
@@ -6028,11 +6066,11 @@ final class PigeonApiNSViewWKWebView: PigeonApiProtocolNSViewWKWebView {
         setCustomUserAgentChannel.setMessageHandler(nil)
       }
     #endif
-    #if !os(iOS)
-      let evaluateJavaScriptChannel = FlutterBasicMessageChannel(
-        name: "dev.flutter.pigeon.webview_flutter_wkwebview.NSViewWKWebView.evaluateJavaScript",
-        binaryMessenger: binaryMessenger, codec: codec)
-      if let api = api {
+  #if !os(iOS)
+    let evaluateJavaScriptChannel = FlutterBasicMessageChannel(
+      name: "dev.flutter.pigeon.webview_flutter_wkwebview.NSViewWKWebView.evaluateJavaScript",
+      binaryMessenger: binaryMessenger, codec: codec)
+    if let api = api {
         evaluateJavaScriptChannel.setMessageHandler { message, reply in
           let args = message as! [Any?]
           let pigeonInstanceArg = args[0] as! WKWebView
@@ -6048,15 +6086,41 @@ final class PigeonApiNSViewWKWebView: PigeonApiProtocolNSViewWKWebView {
             }
           }
         }
-      } else {
-        evaluateJavaScriptChannel.setMessageHandler(nil)
+    } else {
+      evaluateJavaScriptChannel.setMessageHandler(nil)
+    }
+  #endif
+  #if !os(iOS)
+    let callAsyncJavaScriptChannel = FlutterBasicMessageChannel(
+      name: "dev.flutter.pigeon.webview_flutter_wkwebview.NSViewWKWebView.callAsyncJavaScript",
+      binaryMessenger: binaryMessenger, codec: codec)
+    if let api = api {
+      callAsyncJavaScriptChannel.setMessageHandler { message, reply in
+        let args = message as! [Any?]
+        let pigeonInstanceArg = args[0] as! WKWebView
+        let functionBodyArg = args[1] as! String
+        let argumentsArg: [String: Any?]? = nilOrValue(args[2])
+        api.pigeonDelegate.callAsyncJavaScript(
+          pigeonApi: api, pigeonInstance: pigeonInstanceArg, functionBody: functionBodyArg,
+          arguments: argumentsArg
+        ) { result in
+          switch result {
+          case .success(let res):
+            reply(wrapResult(res))
+          case .failure(let error):
+            reply(wrapError(error))
+          }
+        }
       }
-    #endif
-    #if !os(iOS)
-      let setInspectableChannel = FlutterBasicMessageChannel(
-        name: "dev.flutter.pigeon.webview_flutter_wkwebview.NSViewWKWebView.setInspectable",
-        binaryMessenger: binaryMessenger, codec: codec)
-      if let api = api {
+    } else {
+      callAsyncJavaScriptChannel.setMessageHandler(nil)
+    }
+  #endif
+  #if !os(iOS)
+    let setInspectableChannel = FlutterBasicMessageChannel(
+      name: "dev.flutter.pigeon.webview_flutter_wkwebview.NSViewWKWebView.setInspectable",
+      binaryMessenger: binaryMessenger, codec: codec)
+    if let api = api {
         setInspectableChannel.setMessageHandler { message, reply in
           let args = message as! [Any?]
           let pigeonInstanceArg = args[0] as! WKWebView

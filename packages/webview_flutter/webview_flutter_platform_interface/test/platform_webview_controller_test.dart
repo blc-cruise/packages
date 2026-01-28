@@ -263,6 +263,24 @@ void main() {
   );
 
   test(
+    'Default implementation of callAsyncJavaScript should throw unimplemented error',
+    () {
+      final PlatformWebViewController controller =
+          ExtendsPlatformWebViewController(
+            const PlatformWebViewControllerCreationParams(),
+          );
+
+      expect(
+        () => controller.callAsyncJavaScript(
+          'async functionBody() {}',
+          arguments: <String, Object?>{'answer': 42},
+        ),
+        throwsUnimplementedError,
+      );
+    },
+  );
+
+  test(
     'Default implementation of addJavaScriptChannel should throw unimplemented error',
     () {
       final PlatformWebViewController controller =

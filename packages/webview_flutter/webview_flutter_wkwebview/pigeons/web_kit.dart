@@ -927,6 +927,17 @@ abstract class UIViewWKWebView extends UIView implements WKWebView {
   @async
   Object? evaluateJavaScript(String javaScriptString);
 
+  /// Calls the specified JavaScript function body and returns the result
+  /// asynchronously.
+  ///
+  /// The [functionBody] is the body of a JavaScript function, and [arguments]
+  /// provides values that are passed to that function as named arguments.
+  @async
+  Object? callAsyncJavaScript(
+    String functionBody,
+    Map<String, Object?>? arguments,
+  );
+
   /// A Boolean value that indicates whether you can inspect the view with
   /// Safari Web Inspector.
   void setInspectable(bool inspectable);
@@ -1015,6 +1026,17 @@ abstract class NSViewWKWebView extends NSObject implements WKWebView {
   /// Evaluates the specified JavaScript string.
   @async
   Object? evaluateJavaScript(String javaScriptString);
+
+  /// Calls the specified JavaScript function body and returns the result
+  /// asynchronously.
+  ///
+  /// The [functionBody] is the body of a JavaScript function, and [arguments]
+  /// provides values that are passed to that function as named arguments.
+  @async
+  Object? callAsyncJavaScript(
+    String functionBody,
+    Map<String, Object?>? arguments,
+  );
 
   /// A Boolean value that indicates whether you can inspect the view with
   /// Safari Web Inspector.

@@ -608,6 +608,35 @@ void main() {
       expect(controller.runJavaScript('runJavaScript'), completes);
     });
 
+    test('callAsyncJavaScript', () {
+      final mockWebView = MockUIViewWKWebView();
+
+      final WebKitWebViewController controller = createControllerWithMocks(
+        createMockWebView: (_, {dynamic observeValue}) => mockWebView,
+      );
+
+      when(
+        mockWebView.callAsyncJavaScript(
+          'async () => {}',
+          <String, Object?>{'answer': 42},
+        ),
+      ).thenAnswer((_) => Future<Object?>.value('result'));
+
+      expect(
+        controller.callAsyncJavaScript(
+          'async () => {}',
+          arguments: <String, Object?>{'answer': 42},
+        ),
+        completion('result'),
+      );
+      verify(
+        mockWebView.callAsyncJavaScript(
+          'async () => {}',
+          <String, Object?>{'answer': 42},
+        ),
+      );
+    });
+
     test(
       'runJavaScript ignores exception with unsupported javaScript type',
       () {

@@ -225,6 +225,22 @@ class MockPlatformWebViewController extends _i1.Mock
           as _i7.Future<Object>);
 
   @override
+  _i7.Future<Object?> callAsyncJavaScript(
+    String? functionBody, {
+    Map<String, Object?>? arguments,
+  }) =>
+      (super.noSuchMethod(
+            Invocation.method(
+              #callAsyncJavaScript,
+              [functionBody],
+              {#arguments: arguments},
+            ),
+            returnValue: _i7.Future<Object?>.value(),
+            returnValueForMissingStub: _i7.Future<Object?>.value(),
+          )
+          as _i7.Future<Object?>);
+
+  @override
   _i7.Future<void> addJavaScriptChannel(
     _i6.JavaScriptChannelParams? javaScriptChannelParams,
   ) =>

@@ -1438,6 +1438,21 @@ class MockUIViewWKWebView extends _i1.Mock implements _i2.UIViewWKWebView {
           as _i3.Future<Object?>);
 
   @override
+  _i3.Future<Object?> callAsyncJavaScript(
+    String? functionBody,
+    Map<String, Object?>? arguments,
+  ) =>
+      (super.noSuchMethod(
+            Invocation.method(#callAsyncJavaScript, [
+              functionBody,
+              arguments,
+            ]),
+            returnValue: _i3.Future<Object?>.value(),
+            returnValueForMissingStub: _i3.Future<Object?>.value(),
+          )
+          as _i3.Future<Object?>);
+
+  @override
   _i3.Future<void> setInspectable(bool? inspectable) =>
       (super.noSuchMethod(
             Invocation.method(#setInspectable, [inspectable]),

@@ -342,6 +342,60 @@ class WebViewProxyAPIDelegate: PigeonApiDelegateWKWebView, PigeonApiDelegateUIVi
       javaScriptString: javaScriptString, completion: completion)
   }
 
+  func callAsyncJavaScript(
+    pigeonApi: PigeonApiUIViewWKWebView, pigeonInstance: WKWebView, functionBody: String,
+    arguments: [String: Any?]?, completion: @escaping (Result<Any?, Error>) -> Void
+  ) {
+    if #available(iOS 15.0, macOS 12.0, *) {
+      let argumentsWithNulls = arguments?.mapValues { value in
+        value ?? NSNull()
+      }
+      pigeonInstance.callAsyncJavaScript(
+        functionBody,
+        arguments: argumentsWithNulls,
+        in: nil,
+        in: WKContentWorld.page
+      ) { result in
+        switch result {
+        case .success(let value):
+          if value is NSNull {
+            completion(.success(nil))
+          } else if value is String || value is NSNumber {
+            completion(.success(value))
+          } else {
+            let className = String(describing: value)
+            debugPrint(
+              "Return type of callAsyncJavaScript is not directly supported: \(className). Returned description of value."
+            )
+            completion(.success((value as AnyObject).description))
+          }
+        case .failure(let error):
+          let error = PigeonError(
+            code: "FWFCallAsyncJavaScriptError",
+            message: "Failed evaluating async JavaScript.",
+            details: error as NSError)
+          completion(.failure(error))
+        }
+      }
+    } else {
+      completion(
+        .failure(
+          (pigeonApi.pigeonRegistrar as! ProxyAPIRegistrar)
+            .createUnsupportedVersionError(
+              method: "WKWebView.callAsyncJavaScript",
+              versionRequirements: "iOS 15.0, macOS 12.0")))
+    }
+  }
+
+  func callAsyncJavaScript(
+    pigeonApi: PigeonApiNSViewWKWebView, pigeonInstance: WKWebView, functionBody: String,
+    arguments: [String: Any?]?, completion: @escaping (Result<Any?, Error>) -> Void
+  ) {
+    callAsyncJavaScript(
+      pigeonApi: getUIViewWKWebViewAPI(pigeonApi), pigeonInstance: pigeonInstance,
+      functionBody: functionBody, arguments: arguments, completion: completion)
+  }
+
   func setInspectable(
     pigeonApi: PigeonApiUIViewWKWebView, pigeonInstance: WKWebView, inspectable: Bool
   ) throws {
