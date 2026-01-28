@@ -347,7 +347,7 @@ class WebViewProxyAPIDelegate: PigeonApiDelegateWKWebView, PigeonApiDelegateUIVi
     arguments: [String: Any?]?, completion: @escaping (Result<Any?, Error>) -> Void
   ) {
     if #available(iOS 15.0, macOS 12.0, *) {
-      let argumentsWithNulls = arguments?.mapValues { value in
+      let argumentsWithNulls = (arguments ?? [:]).mapValues { value in
         value ?? NSNull()
       }
       pigeonInstance.callAsyncJavaScript(
